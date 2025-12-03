@@ -1,18 +1,5 @@
 # Frame Web Writer Tool
 
-## Índice
-
-- [Estrutura Básica]()
-- [Definição de Pacotes]()
-- [Definição de Classes]()
-- [Atributos e Propriedades]()
-- [Relacionamentos]()
-- [Herança]()
-- [Importações]()
-- [Anotações e Estereótipos]()
-
----
-
 ## Estrutura Básica
 
 A linguagem utiliza uma sintaxe declarativa para definir modelos de domínio baseados em UML e FrameWeb. Os arquivos possuem extensão `.fwt` e podem conter um ou mais pacotes.
@@ -64,6 +51,7 @@ Classes representam entidades do domínio e podem conter atributos e participar 
 Class NomeDaClasse {
     tipo: nomeAtributo,
     tipo: outroAtributo { restricoes },
+    tipo: nomeMetodo(parametros),
 }
 ```
 
@@ -85,11 +73,25 @@ Class Person {
 }
 ```
 
+**Classe completa com atributos e métodos:**
+
+```
+Class AuthenticateUserAction {
+    string: login,
+    string: password,
+    string: errorMessage,
+    string: executeLogin(name, login, password),
+    string: executeLogout(),
+    string: executeRemindPassword(),
+}
+```
+
 **Observações:**
 
 - Cada atributo deve terminar com vírgula
 - O bloco da classe pode estar vazio: `Class MinhaClasse { }`
-
+- Atributos são declarados antes dos métodos
+- Parâmetros dos métodos não possuem tipo
 ---
 
 ## Atributos e Propriedades
@@ -157,6 +159,91 @@ Class Employee {
     string: employeeId,
 }
 ```
+
+
+## Métodos
+
+Métodos definem o comportamento das classes, representando operações que podem ser executadas. Seguem a modelagem UML completa com tipo de retorno e parâmetros.
+
+### Sintaxe
+
+**Método sem parâmetros:**
+
+```
+tipoRetorno: nomeMetodo(),
+```
+
+**Método com parâmetros:**
+
+```
+tipoRetorno: nomeMetodo(parametro1, parametro2, parametro3),
+```
+
+### Características dos Métodos
+
+- **Tipo de retorno**: Obrigatório, aparece antes do nome do método
+- **Nome**: Identificador do método seguindo convenções camelCase
+- **Parâmetros**: Lista de identificadores separados por vírgula (atualmente sem tipo especificado)
+- **Terminador**: Todos os métodos devem terminar com vírgula
+
+### Exemplos
+
+**Métodos sem parâmetros:**
+
+```
+Class UserService {
+    string: executeLogout(),
+    boolean: isAuthenticated(),
+    number: getTotalUsers(),
+}
+```
+
+**Métodos com parâmetros:**
+
+```
+Class AuthenticateUserAction {
+    string: executeLogin(name, login, password),
+    boolean: validateCredentials(username, password),
+    string: executeRemindPassword(),
+}
+```
+
+**Classe completa com atributos e métodos:**
+
+```
+Class Usuario {
+    string: nome {notnull},
+    string: email {notnull},
+    string: login {notnull, size=20},
+    string: senha {notnull, size=20},
+    boolean: autenticar(login, senha),
+    string: alterarSenha(senhaAntiga, senhaNova),
+    string: recuperarSenha(email),
+}
+```
+
+**Múltiplos métodos com diferentes assinaturas:**
+
+```
+Class ProductManager {
+    number: productId,
+    string: productName,
+    number: price,
+    string: createProduct(name, price, category),
+    string: updateProduct(id, name, price),
+    boolean: deleteProduct(id),
+    Product: findProductById(id),
+    Product: listAllProducts(),
+    number: calculateDiscount(price, percentage),
+}
+```
+
+### Observações Importantes
+
+- Os parâmetros atualmente **não possuem tipo declarado**, sendo apenas identificadores
+- A ordem recomendada dentro da classe é: primeiro atributos, depois métodos
+- Métodos podem ter o mesmo tipo de retorno que atributos (tipos primitivos ou customizados)
+- A lista de parâmetros é opcional - métodos sem parâmetros usam `()`
 
 ---
 
