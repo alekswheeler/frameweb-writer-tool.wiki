@@ -49,9 +49,9 @@ Classes representam entidades do domínio e podem conter atributos e participar 
 
 ```
 Class NomeDaClasse {
-    tipo: nomeAtributo,
-    tipo: outroAtributo { restricoes },
-    tipo: nomeMetodo(parametros),
+    nomeAtributo: tipo,
+    outroAtributo: tipo { restricoes },
+    nomeMetodo(parametros): tipoRetorno,
 }
 ```
 
@@ -59,17 +59,17 @@ Class NomeDaClasse {
 
 ```
 Class Usuario {
-    string: nome,
-    string: email,
-    string: login,
+    nome: string,
+    email: string,
+    login: string,
 }
 ```
 
 ```
 Class Person {
-    string: firstName,
-    string: lastName,
-    string: birthDate,
+    firstName : string,
+    lastName : string,
+    birthDate : string,
 }
 ```
 
@@ -77,12 +77,12 @@ Class Person {
 
 ```
 Class AuthenticateUserAction {
-    string: login,
-    string: password,
-    string: errorMessage,
-    string: executeLogin(name, login, password),
-    string: executeLogout(),
-    string: executeRemindPassword(),
+    login : string,
+    password : string,
+    errorMessage : string,
+    executeLogin(name, login, password) : string,
+    executeLogout() : string,
+    executeRemindPassword() : string,
 }
 ```
 
@@ -91,7 +91,7 @@ Class AuthenticateUserAction {
 - Cada atributo deve terminar com vírgula
 - O bloco da classe pode estar vazio: `Class MinhaClasse { }`
 - Atributos são declarados antes dos métodos
-- Parâmetros dos métodos não possuem tipo
+- **Parâmetros dos métodos não possuem tipo**
 ---
 
 ## Atributos e Propriedades
@@ -109,13 +109,13 @@ Atributos definem as características de uma classe, com tipo de dados e restri�
 **Atributo simples:**
 
 ```
-tipo: nomeAtributo,
+nomeAtributo: tipo,
 ```
 
 **Atributo com restrições:**
 
 ```
-tipo: nomeAtributo { restricao1, restricao2=valor },
+nomeAtributo : tipo { restricao1, restricao2=valor },
 ```
 
 ### Restrições Disponíveis
@@ -130,24 +130,24 @@ E inúmeras outras que podem ser usadas seguindo as convenções do UML.
 
 ```
 Class Usuario {
-    string: nome {notnull},
-    string: login {notnull, size=20},
-    string: senha {notnull, size=20},
-    string: sexo {size=1},
+    nome : string {notnull},
+    login : string {notnull, size=20},
+    senha : string {notnull, size=20},
+    sexo : string {size=1},
 }
 ```
 
 ```
 Class Person {
-    string: socialSecurityNumber {notnull},
-    string: birthDate,
+    socialSecurityNumber : string {notnull},
+    birthDate : string,
 }
 ```
 
 ```
 Class MedicalRecord {
-    number: recordId {notnull},
-    string: createdDate,
+    recordId : string {notnull},
+    createdDate : string,
 }
 ```
 
@@ -155,11 +155,10 @@ Class MedicalRecord {
 
 ```
 Class Employee {
-    Address: workAddress,
-    string: employeeId,
+    workAddress : Address,
+    employeeId: string,
 }
 ```
-
 
 ## Métodos
 
@@ -170,18 +169,18 @@ Métodos definem o comportamento das classes, representando operações que pode
 **Método sem parâmetros:**
 
 ```
-tipoRetorno: nomeMetodo(),
+nomeMetodo() : tipoRetorno,
 ```
 
 **Método com parâmetros:**
 
 ```
-tipoRetorno: nomeMetodo(parametro1, parametro2, parametro3),
+nomeMetodo(parametro1, parametro2, parametro3) : tipoRetorno,
 ```
 
 ### Características dos Métodos
 
-- **Tipo de retorno**: Obrigatório, aparece antes do nome do método
+- **Tipo de retorno**: Obrigatório
 - **Nome**: Identificador do método seguindo convenções camelCase
 - **Parâmetros**: Lista de identificadores separados por vírgula (atualmente sem tipo especificado)
 - **Terminador**: Todos os métodos devem terminar com vírgula
@@ -192,9 +191,9 @@ tipoRetorno: nomeMetodo(parametro1, parametro2, parametro3),
 
 ```
 Class UserService {
-    string: executeLogout(),
-    boolean: isAuthenticated(),
-    number: getTotalUsers(),
+    executeLogout(): string,
+    isAuthenticated(): boolean,
+    getTotalUsers(): number,
 }
 ```
 
@@ -202,9 +201,9 @@ Class UserService {
 
 ```
 Class AuthenticateUserAction {
-    string: executeLogin(name, login, password),
-    boolean: validateCredentials(username, password),
-    string: executeRemindPassword(),
+    executeLogin(name, login, password) : string,
+    validateCredentials(username, password) : boolean,
+    executeRemindPassword() : string,
 }
 ```
 
@@ -212,13 +211,13 @@ Class AuthenticateUserAction {
 
 ```
 Class Usuario {
-    string: nome {notnull},
-    string: email {notnull},
-    string: login {notnull, size=20},
-    string: senha {notnull, size=20},
-    boolean: autenticar(login, senha),
-    string: alterarSenha(senhaAntiga, senhaNova),
-    string: recuperarSenha(email),
+    nome : string {notnull},
+    email : string {notnull},
+    login : string {notnull, size=20},
+    senha : string {notnull, size=20},
+    autenticar(login, senha) : boolean,
+    alterarSenha(senhaAntiga, senhaNova) : string,
+    recuperarSenha(email) : string,
 }
 ```
 
@@ -226,15 +225,15 @@ Class Usuario {
 
 ```
 Class ProductManager {
-    number: productId,
-    string: productName,
-    number: price,
-    string: createProduct(name, price, category),
-    string: updateProduct(id, name, price),
-    boolean: deleteProduct(id),
-    Product: findProductById(id),
-    Product: listAllProducts(),
-    number: calculateDiscount(price, percentage),
+    productId : number,
+    productName : string,
+    price : number,
+    createProduct(name, price, category) : string,
+    updateProduct(id, name, price) : string,
+    deleteProduct(id) : boolean,
+    findProductById(id) : Product,
+    listAllProducts() : Product,
+    calculateDiscount(price, percentage) : number,
 }
 ```
 
@@ -546,16 +545,27 @@ Package ControleUsuario {
 
 ```
 // Arquivo: medical-core.fwt
+@domain
 Package MedicalCore {
     Class Person {
-        @id string: socialSecurityNumber {notnull},
-        string: firstName,
-        string: lastName,
+        firstName: string,
+        lastName: string,
+        birthDate: string,
+        gender: string,
+        @id socialSecurityNumber: string {notnull},
     }
     
     Class Address {
-        string: street,
-        string: city,
+        street: string,
+        city: string,
+        state: string,
+        zipCode: string,
+    }
+    
+    Class MedicalRecord {
+        @id recordId: number {notnull},
+        createdDate: string,
+        lastUpdated: string,
     }
 }
 
@@ -564,14 +574,52 @@ import Person, Address from "./medical-core.fwt";
 
 @domain
 Package HospitalStaff {
+    Class Employee {
+        employeeId: string,
+        hireDate: string,
+        salary: number,
+        workAddress: Address,
+    }
+    
     @persistent
     Class Doctor {
-        string: licenseNumber,
-        string: specialization,
+        licenseNumber: string,
+        specialization: string,
+        yearsOfExperience: number,
+    }
+    
+    Class Nurse {
+        certificationLevel: string,
+        department: string,
+    }
+    
+    @transient
+    Class Administrator {
+        accessLevel: string,
+        department: string,
+    }
+
+    
+    Inheritance {
+        Doctor extends Employee
     }
     
     Inheritance {
-        Doctor -> Person
+        Nurse extends Person
+    }
+    
+    Inheritance {
+        Nurse -> Employee
+    }
+    
+    Inheritance {
+        Administrator -> Person
+    }
+    
+    Inheritance {
+        Administrator -> Employee
     }
 }
+
+
 ```
