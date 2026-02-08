@@ -98,11 +98,8 @@ Class AuthenticateUserAction {
 
 Atributos definem as características de uma classe, com tipo de dados e restrições opcionais.
 
-### Tipos de Dados Suportados
-
-- `string`: texto
-- `number`: numérico
-- `TipoCustomizado`: referência a outra classe
+### Tipos de Dados
+Você pode definir seus próprios tipos específicos do domínio do seu projeto. Para isso, é necessário criar um arquivo de configuração chamado `fwt.config.json` na raiz do seu projeto. Veja [Tipos de dados](https://github.com/alekswheeler/frameweb-writer-tool/wiki/Tipos-de-dados).
 
 ### Sintaxe de Atributos
 
